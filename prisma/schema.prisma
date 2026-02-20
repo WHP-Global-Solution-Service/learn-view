@@ -1,0 +1,39 @@
+datasource db {
+  provider = "mysql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+
+
+model Content {
+  id          Int     @id @default(autoincrement())
+  title       String
+  description String?
+  mainImages  Image[]
+  steps       Step[]
+}
+
+model Step {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String?
+  content     Content @relation(fields: [contentId], references: [id])
+  contentId   Int
+  files       Image[]
+}
+
+model Image {
+  id        Int      @id @default(autoincrement())
+  url       String
+  fileName  String
+  fileType  String?
+  fileSize  Int?
+  step      Step?    @relation(fields: [stepId], references: [id])
+  stepId    Int?
+  content   Content? @relation(fields: [contentId], references: [id])
+  contentId Int?
+}

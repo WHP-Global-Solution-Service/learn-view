@@ -1,15 +1,6 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import Image from "next/image";
 
 export const metadata = {
   title: "Create Next App",
@@ -19,10 +10,31 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className="h-screen flex flex-col text-[14px] sm:text-base">
+        {/* Header */}
+        <header className="bg-white shadow-md fixed top-0 left-0 w-full h-16 flex items-center justify-center md:justify-start px-6 z-50">
+          <Link href="/">
+            <div className="flex items-center gap-3">
+              <Image
+                src="/home/logo.png"
+                alt="logo"
+                width={80}
+                height={80}
+                priority
+              />
+            </div>
+          </Link>
+        </header>
+
+        {/* Main Content (ปรับให้เต็มที่เหลือจาก Header และ Footer) */}
+        <main className={`antialiased flex-1 flex flex-col justify-center `}>
+          {children}
+        </main>
+
+        {/* Footer */}
+        <footer className="text-white bg-red-800 h-12 py-5 flex items-center justify-center  font-[family-name:var(--font-geist-mono)] z-10">
+          <div className="text-center">Operations Manual</div>
+        </footer>
       </body>
     </html>
   );
